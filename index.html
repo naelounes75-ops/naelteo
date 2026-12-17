@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaelTéo — Météo France en temps réel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-clear-day">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="app-container">
+    <!-- En-tête & Recherche -->
+    <header class="top-bar glass">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </span>
+        <div>
+          <h1>NaelTéo</h1>
+          <p class="subtitle">La météo partout en France</p>
+        </div>
+      </div>
+
+      <div class="search-wrapper">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="text"
+            id="city-input"
+            placeholder="Rechercher une commune (ex: Lyon, Brest, Annecy...)"
+            autocomplete="off"
+          />
+          <button id="geo-btn" type="button" title="Utiliser ma position" aria-label="Utiliser ma position">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+            </svg>
+          </button>
+        </div>
+        <ul id="suggestions" class="suggestions-list hidden" role="listbox"></ul>
+      </div>
+    </header>
+
+    <!-- Accès rapide grandes villes -->
+    <nav class="quick-cities" aria-label="Villes populaires">
+      <button class="chip" data-city="Paris" data-meta="Île-de-France" data-lat="48.8566" data-lon="2.3522">Paris</button>
+      <button class="chip" data-city="Marseille" data-meta="Bouches-du-Rhône" data-lat="43.2965" data-lon="5.3698">Marseille</button>
+      <button class="chip" data-city="Lyon" data-meta="Rhône" data-lat="45.7640" data-lon="4.8357">Lyon</button>
+      <button class="chip" data-city="Toulouse" data-meta="Haute-Garonne" data-lat="43.6047" data-lon="1.4442">Toulouse</button>
+      <button class="chip" data-city="Nice" data-meta="Alpes-Maritimes" data-lat="43.7102" data-lon="7.2620">Nice</button>
+      <button class="chip" data-city="Nantes" data-meta="Loire-Atlantique" data-lat="47.2184" data-lon="-1.5536">Nantes</button>
+      <button class="chip" data-city="Bordeaux" data-meta="Gironde" data-lat="44.8378" data-lon="-0.5792">Bordeaux</button>
+      <button class="chip" data-city="Lille" data-meta="Nord" data-lat="50.6292" data-lon="3.0573">Lille</button>
+      <button class="chip" data-city="Strasbourg" data-meta="Bas-Rhin" data-lat="48.5734" data-lon="7.7521">Strasbourg</button>
+      <button class="chip" data-city="Rennes" data-meta="Ille-et-Vilaine" data-lat="48.1173" data-lon="-1.6778">Rennes</button>
+    </nav>
+
+    <!-- Message d'erreur -->
+    <div id="error-banner" class="error-banner glass hidden"></div>
+
+    <!-- Contenu météo principal -->
+    <section id="weather-content" class="weather-grid">
+      <article class="hero-card glass">
+        <div class="hero-header">
+          <div>
+            <h2 id="city-name">Paris</h2>
+            <p id="city-meta" class="muted">Île-de-France • Mise à jour...</p>
+          </div>
+          <span id="current-date" class="date-badge">—</span>
+        </div>
+
+        <div class="hero-body">
+          <div class="temp-block">
+            <div id="current-icon" class="weather-icon-lg"></div>
+            <div>
+              <div class="temp-value"><span id="current-temp">--</span>°</div>
+              <p id="current-desc" class="weather-desc">Chargement...</p>
+            </div>
+          </div>
+          <div class="minmax-badge">
+            <span>Max <strong id="today-max">--°</strong></span>
+            <span>Min <strong id="today-min">--°</strong></span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <span class="metric-label">Ressenti</span>
+            <strong id="metric-feels">--°C</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Humidité</span>
+            <strong id="metric-humidity">--%</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Vent</span>
+            <strong id="metric-wind">-- km/h</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Pression</span>
+            <strong id="metric-pressure">-- hPa</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Indice UV</span>
+            <strong id="metric-uv">--</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Visibilité</span>
+            <strong id="metric-visibility">-- km</strong>
+          </div>
+        </div>
+      </article>
+
+      <aside class="daily-card glass">
+        <h3 class="section-title">Prévisions sur 7 jours</h3>
+        <div id="daily-list" class="daily-list"></div>
+      </aside>
+
+      <article class="hourly-card glass">
+        <h3 class="section-title">Prochaines 24 heures</h3>
+        <div id="hourly-scroll" class="hourly-scroll"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      © 2026 <strong>NaelTéo</strong> • Données :
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> &amp;
+      <a href="https://adresse.data.gouv.fr/api-doc/adresse" target="_blank" rel="noopener">API Adresse (gouv.fr)</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
